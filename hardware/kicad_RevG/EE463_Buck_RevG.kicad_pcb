@@ -16343,7 +16343,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.coilcraft.com/getmedia/cd1cef27-13f0-4568-8894-f7311475209b/xal1510.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/74439370330.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16354,7 +16354,7 @@
 				)
 			)
 		)
-		(property "Description" "Power inductor 33 uH 20%, Isat 16.7 A, DCR 18.7 mOhm, 15x15 mm"
+		(property "Description" "Power inductor WE-XHMI 1510, 33 uH 20%, IR 8.5 A, Isat 18.15 A (30 %), DCR 19.8 mOhm max, 16.4x15.4x11 mm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16377,7 +16377,7 @@
 				)
 			)
 		)
-		(property "MPN" "XAL1510-333MED"
+		(property "MPN" "74439370330"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16401,7 +16401,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Coilcraft"
+		(property "Manufacturer" "Wurth Elektronik"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16901,7 +16901,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.phoenixcontact.com/us/products/1715721/pdf"
+		(property "Datasheet" "https://www.on-shore.com/wp-content/uploads/OSTTAXX4163.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16912,7 +16912,7 @@
 				)
 			)
 		)
-		(property "Description" "Terminal block 2-pos 5.08 mm, MKDS 1,5/2-5,08"
+		(property "Description" "Terminal block 2-pos 5.08 mm, 15 A, horizontal entry (fits MKDS 1,5/2-5,08 footprint)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16935,7 +16935,7 @@
 				)
 			)
 		)
-		(property "MPN" "1715721"
+		(property "MPN" "OSTTA024163"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16959,7 +16959,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Phoenix Contact"
+		(property "Manufacturer" "On Shore Technology"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20652,7 +20652,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1812051032_Guangdong-Hottech-BAT54S_C181201.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BAT54LT1-D.PDF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20663,7 +20663,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky 30 V 200 mA dual series, SOT-23; only diode 1 used (1=A, 3=K, same as BAT54), pin 2 is a no-connect pad"
+		(property "Description" "Schottky 30 V 200 mA dual series, SOT-23; only diode 1 used (1=A, 3=K), pin 2 no-connect"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20686,7 +20686,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S-HT"
+		(property "MPN" "BAT54SLT1G"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20710,7 +20710,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Hottech"
+		(property "Manufacturer" "onsemi"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25443,7 +25443,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.phoenixcontact.com/us/products/1715721/pdf"
+		(property "Datasheet" "https://www.on-shore.com/wp-content/uploads/OSTTAXX4163.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25454,7 +25454,7 @@
 				)
 			)
 		)
-		(property "Description" "Terminal block 2-pos 5.08 mm, MKDS 1,5/2-5,08"
+		(property "Description" "Terminal block 2-pos 5.08 mm, 15 A, horizontal entry (fits MKDS 1,5/2-5,08 footprint)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25477,7 +25477,7 @@
 				)
 			)
 		)
-		(property "MPN" "1715721"
+		(property "MPN" "OSTTA024163"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25501,7 +25501,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Phoenix Contact"
+		(property "Manufacturer" "On Shore Technology"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25837,7 +25837,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1812051032_Guangdong-Hottech-BAT54S_C181201.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/BAT54LT1-D.PDF"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25848,7 +25848,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky 30 V 200 mA dual series, SOT-23; only diode 1 used (1=A, 3=K, same as BAT54), pin 2 is a no-connect pad"
+		(property "Description" "Schottky 30 V 200 mA dual series, SOT-23; only diode 1 used (1=A, 3=K), pin 2 no-connect"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25871,7 +25871,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAT54S-HT"
+		(property "MPN" "BAT54SLT1G"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25895,7 +25895,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Hottech"
+		(property "Manufacturer" "onsemi"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

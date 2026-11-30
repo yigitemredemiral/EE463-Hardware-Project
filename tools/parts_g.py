@@ -58,3 +58,23 @@ for k in ('C1', 'C2', 'C3'):
 PARTS['J2'] = dict(PARTS['J1'], value='12 V OUT')
 for k, v in PARTS.items():
     assert '0603' not in v['fp'], k
+
+# 2026-11-30: no Coilcraft distributor in Turkey -> Wurth WE-XHMI 1510 on the same dual footprint (datasheet 74439370330 rev 004.002:
+# 33 uH +-20 %, IR 8.5 A / IRP 10.8 A (dT 40 K), Isat 18.15 A @30 % drop, 6.8 A @10 %, DCR 18 / 19.8 mOhm typ / max, 16.4x15.4x11 mm,
+# land pattern 3.3x14.1 mm pads, 7.3 mm gap = footprint pads at +-5.3 mm)
+PARTS['L1'] = p('33u', '74439370330', 'Wurth Elektronik',
+                'Power inductor WE-XHMI 1510, 33 uH 20%, IR 8.5 A, Isat 18.15 A (30 %), DCR 19.8 mOhm max, 16.4x15.4x11 mm',
+                'EE463Footprints:L_XAL1510_WE-XHMI1510_Dual', 7.27,
+                'https://www.we-online.com/components/products/datasheet/74439370330.pdf',
+                dk=D + 'wurth-elektronik/74439370330/', note='DigiKey 145 pcs (2026-11-30); replaces Coilcraft XAL1510-333 (no Turkish distributor)')
+# terminal blocks: Phoenix 1715721 on backorder -> On Shore OSTTA024163, 5.08 mm 2-pos, 15 A, same MKDS-1,5 5.08 mm footprint
+PARTS['J1'] = p('20-48 V IN', 'OSTTA024163', 'On Shore Technology', 'Terminal block 2-pos 5.08 mm, 15 A, horizontal entry (fits MKDS 1,5/2-5,08 footprint)',
+                PARTS['J1']['fp'], 0.72, 'https://www.on-shore.com/wp-content/uploads/OSTTAXX4163.pdf',
+                dk=D + 'on-shore-technology-inc/OSTTA024163/', note='DigiKey 54,642 pcs (2026-11-30); alt. Phoenix 1715721')
+PARTS['J2'] = dict(PARTS['J1'], value='12 V OUT')
+# BAT54S: Hottech (Ozdisan) has no stock now -> onsemi BAT54SLT1G, same SOT-23 pinout (diode 1: pin 1 = A, pin 3 = K)
+for k in ('DAUX1', 'DCL1'):
+    PARTS[k] = p('BAT54S', 'BAT54SLT1G', 'onsemi', 'Schottky 30 V 200 mA dual series, SOT-23; only diode 1 used (1=A, 3=K), pin 2 no-connect',
+                 'Package_TO_SOT_SMD:SOT-23', 0.16, DS['BAT54'], dk=D + 'onsemi/BAT54SLT1G/918317', note='DigiKey 4,424,368 pcs (2026-11-30)')
+for k, v in PARTS.items():
+    assert '0603' not in v['fp'], k

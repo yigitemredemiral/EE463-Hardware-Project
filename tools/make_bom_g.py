@@ -1,4 +1,4 @@
-"""RevG BOM -> bom/EE463_Buck_RevG_BOM.xlsx. Stock: DigiKey, checked 2026-11-26 (qty-1 prices, USD)."""
+"""RevG BOM -> bom/EE463_Buck_RevG_BOM.xlsx. Stock: DigiKey, checked 2026-11-26 / 2026-11-30 (qty-1 prices, USD)."""
 import collections, os
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -14,10 +14,10 @@ L = [
  ('U5', 'LM74700-Q1', 'LM74700QDBVRQ1', 'Texas Instruments', 'SOT-23-6', 'Ideal-diode controller', 2228, 2.54, ''),
  ('Q1 Q2 Q3', 'IPP040N08NF2S', 'IPP040N08NF2SAKMA1', 'Infineon', 'TO-220', 'N-MOSFET 80 V 4 mOhm (all three the same)', 685, 2.89, ''),
  ('HS1 HS2', 'SK 104 38,1 STC', 'SK 104 38,1 STC', 'Fischer Elektronik', 'TO-220 PCB heatsink', 'Heatsink 11 K/W, solder pins (Q1, Q2) + M3 screw/nut', 865, 1.90, 'DigiKey Marketplace'),
- ('L1', '33 uH', 'XAL1510-333MED', 'Coilcraft', '15x15 mm', 'Power inductor 33 uH, Isat 16.7 A', 'Coilcraft direct (not DigiKey)', 6.50, 'stock: check coilcraft.com'),
+ ('L1', '33 uH', '74439370330', 'Wurth Elektronik', 'WE-XHMI 1510', 'Power inductor 33 uH, Isat 18.15 A (30 %), IR 8.5 A, DCR 19.8 mOhm max', 145, 7.27, 'replaces Coilcraft XAL1510-333 (no TR distributor); same footprint'),
  ('RS1', '4 mOhm 2 W', 'PA2512FKF7W0R004E', 'Yageo', '2512', 'Current-sense shunt 1%', 9657, 0.96, ''),
  ('F1', '8 A T', '0154008.DR', 'Littelfuse', 'OMNI-BLOK 154 SMD', 'Input fuse 8 A time-lag 125 V, replaceable Nano2 in holder', 7829, 3.00, 'NEW; spare fuse: 0452008.MRL'),
- ('J1 J2', 'MKDS 2-pos', '1715721', 'Phoenix Contact', '5.08 mm', 'Terminal block (VIN, VOUT)', 0, 1.16, 'backorder, 250 due 30-Nov-2026'),
+ ('J1 J2', '2-pos 5.08 mm', 'OSTTA024163', 'On Shore Technology', '5.08 mm', 'Terminal block 15 A (VIN, VOUT)', 54642, 0.72, 'replaces Phoenix 1715721 (backorder); same footprint'),
  ('CINB1 CINB2 CINB3', '100u/100V', '100ZLH100MEFC10X20', 'Rubycon', 'radial 10x20', 'Input electrolytic', 175736, 1.09, ''),
  ('CIN1..CIN10', '2.2u/100V X7R', 'C1210C225K1RACTU', 'KEMET', '1210', 'Input MLCC (no 0805 at 100 V/2.2 uF)', 305587, 1.09, 'replaces GRM32ER72A225KA35L (0 stock)'),
  ('COUT1 COUT2', '330u/25V', '25SVPF330M', 'Panasonic', 'SMD 10x12.6', 'Output OS-CON', 3117, 2.79, ''),
@@ -52,7 +52,7 @@ L = [
  ('RFBT1', '140k 0.1%', 'RT0805BRD07140KL', 'Yageo', '0805', 'FB divider', 1811, 0.12, ''),
  ('RSETB1', '12k 0.1%', 'RT0805BRD0712KL', 'Yageo', '0805', 'Current-limit set', 20673, 0.12, ''),
  ('RSETT1', '11.8k 0.1%', 'RT0805BRD0711K8L', 'Yageo', '0805', 'Current-limit set', 874, 0.12, 'low stock'),
- ('DAUX1 DCL1', 'BAT54', 'BAT54SLT1G', 'onsemi', 'SOT-23', 'Schottky (only diode 1 used)', 'UNVERIFIED', 0.16, 'check stock; alt. Diodes BAT54S-7-F'),
+ ('DAUX1 DCL1', 'BAT54', 'BAT54SLT1G', 'onsemi', 'SOT-23', 'Schottky (only diode 1 used)', 4424368, 0.16, 'replaces Hottech BAT54S-HT (no Ozdisan stock)'),
  ('DVIN1', '100 V Schottky', 'BAS100CS-AU_R1_000A1', 'Panjit', 'SOD-323F', 'VIN clamp', 75000, 0.20, 'replaces BAT46WJ (0 stock)'),
  ('DLED1', 'yellow', '150080YS75000', 'Wurth Elektronik', '0805', 'LED: VIN present', 40700, 0.19, 'NEW'),
  ('DLED2', 'green', '150080GS75000', 'Wurth Elektronik', '0805', 'LED: 12 V output', 194166, 0.19, 'NEW'),

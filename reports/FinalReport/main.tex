@@ -54,9 +54,9 @@ Yasin Baytemir & 2627503 \\
 % ---------------------------------------------------------------- intro
 \chapter{Introduction}
 
-The board converts 20--48~V to 12~V at 5~A (60~W) with closed-loop control, and also carries 7.5~A (90~W) for the overload bonus. It is a synchronous buck with the LTC3895 peak current-mode controller, an external average current limit, an ideal-diode input stage for reverse polarity, and a 4-layer \(130\times78\)~mm PCB. This report describes revision G, which follows the presentation feedback: three identical TO-220 MOSFETs on PCB heatsinks, an input fuse, an on/off switch, status LEDs, an optional average current-limit loop, 0805 passives and outward-facing connectors (Section~\ref{sec:revg}). The circuit and thermal simulations were run on the previous revision (F4, SMD MOSFETs, \(90\times65\)~mm); the control loop and power stage values are unchanged, and the differences are discussed where they matter. Chapter~\ref{ch:design} gives the design and the component choices. Chapter~\ref{ch:circuit} gives the circuit simulations: steady state at all input voltages, switching edges, efficiency and losses, start-up, load and line steps, overload and loop gain. Chapter~\ref{ch:pcb} covers the layout, the course PCB checker and the current flow in the copper. Chapter~\ref{ch:thermal} gives the temperatures for five minutes of continuous operation and for steady state.
+The board converts 20--48~V to 12~V at 5~A (60~W) with closed-loop control, and also carries 7.5~A (90~W) for the overload bonus. It is a synchronous buck with the LTC3895 peak current-mode controller, an external average current limit, an ideal-diode input stage for reverse polarity, and a 4-layer \(130\times78\)~mm PCB. This report describes revision G, which follows the presentation feedback: three identical TO-220 MOSFETs on PCB heatsinks, an input fuse, an on/off switch, status LEDs, an optional average current-limit loop, 0805 passives and outward-facing connectors (Section~\ref{sec:revg}). All simulations in this report are for revision G: the TO-220 MOSFETs, the W\"urth inductor and the RevG board copper.Chapter~\ref{ch:design} gives the design and the component choices. Chapter~\ref{ch:circuit} gives the circuit simulations: steady state at all input voltages, switching edges, efficiency and losses, start-up, load and line steps, overload and loop gain. Chapter~\ref{ch:pcb} covers the layout, the course PCB checker and the current flow in the copper. Chapter~\ref{ch:thermal} gives the temperatures for five minutes of continuous operation and for steady state.
 
-All circuit results come from the full switching model with the vendor models of the controller, op amps and MOSFETs, plus estimated parasitics (hot loop 5~nH with snubber, gate loops, traces, capacitor ESR/ESL, 0.5--1~\textmu H supply cable). Steady-state values are taken over the last 2~ms of a 14~ms run. Temperatures come from a finite-volume model of the real board copper with the losses from the circuit simulation.
+All circuit results come from the full switching model with the vendor models of the controller and op amps, a MOSFET model fitted to the IPP040N08NF2S datasheet (\(R_{DS(on)}\), capacitances, gate charge, body diode), an inductor model that follows the datasheet inductance-current curve, plus estimated parasitics (hot loop 11~nH including the TO-220 leads, with snubber, 15~nH gate loops, traces, capacitor ESR/ESL, 0.5--1~\textmu H supply cable). Steady-state values are taken over the last 2~ms of a 14~ms run. Temperatures come from a finite-volume model of the real board copper with the losses from the circuit simulation.
 
 % ---------------------------------------------------------------- design
 \chapter{Design}\label{ch:design}
@@ -75,7 +75,7 @@ Auxiliary supplies & from the input only & INTVCC from VIN, then from VOUT \\
 Bonus & & 90 W, current limit, reverse polarity, efficiency \\\bottomrule
 \end{tabular}\end{table}
 
-The input is always above the output, so a step-down stage is enough and no isolation is needed (Table~\ref{tab:spec}). A synchronous buck has the lowest switch stress (\(V_{DS}=V_{IN}\)) and a continuous output current. At 48~V the low side conducts 75~\% of the time; a 2.6~m\(\Omega\) MOSFET loses about 0.08~W there, a Schottky diode about 1.9~W. This is the largest single step towards the efficiency bonus.
+The input is always above the output, so a step-down stage is enough and no isolation is needed (Table~\ref{tab:spec}). A synchronous buck has the lowest switch stress (\(V_{DS}=V_{IN}\)) and a continuous output current. At 48~V the low side conducts 75~\% of the time; a 4~m\(\Omega\) MOSFET loses about 0.08~W there, a Schottky diode about 1.9~W. This is the largest single step towards the efficiency bonus.
 
 \section{Controller and Current Limit}
 
@@ -92,7 +92,7 @@ The duty cycle is 0.60 at 20~V and 0.25 at 48~V. The switching frequency is 94.3
 \[
 L=\frac{V_{OUT}(1-D)}{\Delta I_L f_{sw}}=\frac{12\cdot0.75}{0.35\cdot7.5\cdot94.3\,\text{kHz}}\approx 36\ \text{\textmu H}\ \rightarrow\ 33\ \text{\textmu H}.
 \]
-The XAL1510-333 \cite{xal1510} is shielded, saturates softly and has \(I_{sat}=16.7\)~A, far above the 9~A peak at 90~W.
+L1 is the W\"urth 74439370330 (WE-XHMI 1510) \cite{xhmi}: shielded, 33~\textmu H, \(R_{DC}\) 18/19.8~m\(\Omega\) typ/max, rated current 8.5~A for 40~K rise, and soft saturation (\(-10\)~\% at 6.8~A, \(-30\)~\% at 18.15~A). From the datasheet curve the inductance is about 30~\textmu H at the 9~A peak of the 90~W point; the simulation uses this curve. It replaces the Coilcraft XAL1510-333 of revision F4, which has no distributor in T\"urkiye, and fits the same land pattern (two \(3.3\times14.1\)~mm pads, 7.3~mm gap).
 
 \begin{table}[H]\centering\caption{Main Power Components}\label{tab:parts}\small
 \begin{adjustbox}{max width=\textwidth}
@@ -102,18 +102,18 @@ Q1, Q2, Q3 & IPP040N08NF2S \cite{ipp040}, 80 V, 4.0 m\(\Omega\), TO-220 & one pa
 Heatsinks & 2\(\times\) Fischer SK 104, 38.1 mm & on Q1 and Q2, natural convection, no fan \\
 Q3 driver & LM74700-Q1 \cite{lm74700} & reverse polarity, 20 mV drop \\
 F1 & 8 A time-lag Nano2 fuse in holder & input over-current, replaceable \\
-L1 & XAL1510-333, 33 \textmu H, 18.7 m\(\Omega\) & shielded, soft saturation \\
+L1 & W\"urth 74439370330, 33 \textmu H, 19.8 m\(\Omega\) max, \(I_{sat,30\%}\) 18.15 A & shielded, soft saturation, via DigiKey \\
 C\(_\text{OUT}\) & 2\(\times\)330 \textmu F / 25 V polymer, 16 m\(\Omega\) & low ESR, no DC-bias loss \\
 C\(_\text{IN}\) & 10\(\times\)2.2 \textmu F/100 V X7R + 3\(\times\)100 \textmu F/100 V & 3.75 A RMS at 90 W, 24 V \\
 Hot loop & 3\(\times\)100 nF/100 V at Q1 drain, 2.2 \(\Omega\) + 1 nF snubber & short loop, damped ringing \\
 RS1 & 4 m\(\Omega\), 2 W, 2512 & current limit sense \\\bottomrule
 \end{tabular}\end{adjustbox}\end{table}
 
-The output ripple estimate at 48~V is \(\Delta I_L/(8f_{sw}C)+\Delta I_L\,ESR=5.8+23.1=28.9\)~mV\(_\text{pp}\), well inside 120~mV. Table~\ref{tab:parts} lists the main parts. Revision F4 used two different SMD MOSFETs (BSC040N08NS5 high side, BSC026N08NS5 low side and ideal diode). The feedback was to use a single hand-solderable part that can carry a heatsink, so all three positions now use the TO-220 IPP040N08NF2S. Its resistance equals the old high-side part; Q2 and Q3 go from 2.6 to 4.0~m\(\Omega\), which adds about 0.05~W in Q2 at 24~V/60~W and about 0.1~W at 90~W. The TO-220 leads add a few nH to the hot loop, so the switch-node overshoot will be somewhat higher than in Section~\ref{sec:loop}'s simulations and must be measured.
+The output ripple estimate at 48~V is \(\Delta I_L/(8f_{sw}C)+\Delta I_L\,ESR=5.8+23.1=28.9\)~mV\(_\text{pp}\), well inside 120~mV. Table~\ref{tab:parts} lists the main parts. Revision F4 used two different SMD MOSFETs (BSC040N08NS5 high side, BSC026N08NS5 low side and ideal diode). The feedback was to use a single hand-solderable part that can carry a heatsink, so all three positions now use the TO-220 IPP040N08NF2S. Its resistance equals the old high-side part; Q2 and Q3 go from 2.6 to 4.0~m\(\Omega\), but Q2 switches at zero voltage and its loss stays below 0.2~W at every point (Table~\ref{tab:loss}). The TO-220 leads add about 6~nH to the hot loop; the model includes it (Section~\ref{sec:edges}).
 
 \section{Protection}
 
-Reverse polarity is blocked by Q3 and the LM74700-Q1 (loss about 0.05~W at 24~V/60~W instead of 1--2~W in a diode). RUN and OVLO dividers give 16.8~V turn-on and 58~V turn-off. The average limit holds the output current at 7.88~A; the controller's peak limit and foldback are the backup. A BAT46 clamps negative input transients at the controller. An 8~A time-lag fuse F1 sits directly after the input connector.
+Reverse polarity is blocked by Q3 and the LM74700-Q1 (loss about 0.05~W at 24~V/60~W instead of 1--2~W in a diode). RUN and OVLO dividers give 16.8~V turn-on and 58~V turn-off. The average limit holds the output current at 7.88~A; the controller's peak limit and foldback are the backup. A 100~V Schottky (BAS100CS) clamps negative input transients at the controller. An 8~A time-lag fuse F1 sits directly after the input connector.
 
 A slide switch SW1 pulls RUN to ground, so the converter can be switched off without removing the input. Three 0805 LEDs show the state: yellow from VIN (47~k\(\Omega\), 0.5--1~mA over 20--48~V), green from the 12~V output (4.7~k\(\Omega\)), and red from INTVCC through a 2.2~k\(\Omega\) resistor to the open-drain PGOOD pin, which lights when the output is out of regulation. Each LED takes its current from the rail it indicates, so no extra supply is needed.
 
@@ -155,15 +155,15 @@ At 48~V (Figure~\ref{fig:ss48}) the duty cycle drops to \val{s48.d} and the ripp
 
 At 90~W (Figure~\ref{fig:ssh24}) the average inductor current is 7.5~A and the peak is \val{h24.ilpk}~A, about half of the saturation current. The limit loop stays inactive and the output is \val{h24.vout}~V.
 
-\section{Switching Edges}
+\section{Switching Edges}\label{sec:edges}
 
 \simfigure{edge_s24.pdf}{Switch-Node Rising Edge, 24 V, 60 W}{fig:edge24}
 
-The rising edge takes about 4~ns (Figure~\ref{fig:edge24}). The overshoot comes from the reverse recovery of Q2 with the 5~nH hot-loop inductance; the switch node peaks at \val{s24.swpk}~V at 24~V.
+Figure~\ref{fig:edge24} shows the rising edge. The overshoot comes from the reverse recovery of Q2 with the 11~nH hot-loop inductance (PCB plus TO-220 leads); the switch node peaks at \val{s24.swpk}~V at 24~V.
 
 \simfigure{edge_h24.pdf}{Switch-Node Rising Edge, 24 V, 90 W}{fig:edgeh24}
 
-At 90~W the recovery current is larger and the peak reaches \val{h24.swpk}~V at 24~V and \val{h48.swpk}~V at 48~V (Figure~\ref{fig:edgeh24}). This is 69~\% of the 80~V rating in the worst case, so the margin is fine, but it should be measured on the board. If needed, the snubber capacitor can go from 1~nF to 2.2~nF (snubber loss doubles to about 0.4~W at 48~V).
+At 90~W the recovery current is larger and the peak reaches \val{h24.swpk}~V at 24~V and \val{h48.swpk}~V at 48~V (Figure~\ref{fig:edgeh24}). This is 63~\% of the 80~V rating in the worst case, so the margin is fine, but it should be measured on the board. If needed, the snubber capacitor can go from 1~nF to 2.2~nF (snubber loss doubles to about 0.4~W at 48~V).
 
 \simfigure{spec_vout.pdf}{Output Voltage Spectrum, 60 W}{fig:spec}
 
@@ -193,7 +193,7 @@ Driver, IC, other & \val{s20.loss.U1_drv_misc} & \val{s24.loss.U1_drv_misc} & \v
 Total & \val{s20.ptot} & \val{s24.ptot} & \val{s36.ptot} & \val{s48.ptot} & \val{h24.ptot} & \val{h48.ptot} \\\bottomrule
 \end{tabular}\end{adjustbox}\end{table}
 
-The inductor is the largest loss at every point (Figure~\ref{fig:loss} and Table~\ref{tab:loss}). Q1 loss grows with input voltage because its switching loss scales with \(V_{IN}\); Q2 stays small since it switches at zero voltage. The core loss is not in the inductor model; it is estimated from the vendor loss curve as \(0.12\,(\Delta I_L/2)^{2.2}\)~W and should be checked with the vendor calculator.
+The inductor is the largest loss at every point (Figure~\ref{fig:loss} and Table~\ref{tab:loss}). Q1 loss grows with input voltage because its switching loss scales with \(V_{IN}\); Q2 stays small since it switches at zero voltage. The core loss is not in the inductor model; it is estimated as \(0.12\,(\Delta I_L/2)^{2.2}\)~W (the same composite-core scaling as in revision F4) and should be checked with W\"urth REDEXPERT.
 
 \section{Start-Up}
 
@@ -232,7 +232,7 @@ With a 0.5~\(\Omega\) load the average limit holds the output current at \val{fa
 PM [\(^\circ\)] & \val{fra20.pm} & \val{fra24.pm} & \val{fra36.pm} & \val{fra48.pm} \\\bottomrule
 \end{tabular}\end{table}
 
-The loop gain was measured on the switching model by injecting a small signal in series with the feedback divider (Figure~\ref{fig:bode}, Table~\ref{tab:fra}). Crossover is at 3--4~kHz at all inputs, well below \(f_{sw}/10\). The phase margin is 57--70\(^\circ\) from 24 to 48~V. The 20~V curve is noisy below 3~kHz and its single point near crossover gives \val{fra20.pm}\(^\circ\); a longer run on the earlier revision with the same compensation gave 54\(^\circ\) at 20~V, and the load step shows no ringing, so the low value is a measurement artefact. It will be checked on the board. The rise near \(f_{sw}/2\) is aliasing of the sampled current loop, not a real gain margin.
+The loop gain was measured on the switching model by injecting a small signal in series with the feedback divider (Figure~\ref{fig:bode}, Table~\ref{tab:fra}). Crossover is at 3.2--3.6~kHz at all inputs, well below \(f_{sw}/10\). The phase margin is \val{fra20.pm}\(^\circ\) at 20~V and 68--73\(^\circ\) from 24 to 48~V, so the loop is well damped everywhere, which matches the load step without ringing. The rise near \(f_{sw}/2\) is aliasing of the sampled current loop, not a real gain margin.
 
 % ---------------------------------------------------------------- pcb
 \chapter{PCB Design and Checks}\label{ch:pcb}
@@ -299,8 +299,6 @@ The list above is for revision F4. Revision G was run through the same checker; 
 
 \section{Current Flow in the Copper}
 
-This analysis and the thermal chapter were done on the revision F4 copper. The G layout uses the same pours and wider spacing, so the values are indicative.
-
 The DC current flow in the four high-current nets was solved on the real copper of all layers on a 0.2~mm grid, with the vias as resistors between layers.
 
 \simfigure{ir_sw.pdf}{Current Density, Switch Node Q1/Q2 to L1, 5 A}{fig:irsw}
@@ -322,7 +320,7 @@ GND (5 A) & \val{ir.gnd.r} & \val{ir.gnd.dv} & \val{ir.gnd.p} & \val{ir.gnd.j} \
 VIN (2.6 A, 24 V) & \val{ir.vin.r} & \val{ir.vin.dv} & \val{ir.vin.p} & \val{ir.vin.j} \\\bottomrule
 \end{tabular}\end{table}
 
-The ground return spreads over three layers and has the lowest resistance (Figure~\ref{fig:irgnd}, Table~\ref{tab:ir}). The total copper loss in the power paths is under 70~mW, about 0.1~\% of the output power.
+The ground return spreads over three layers and has the lowest resistance (Figure~\ref{fig:irgnd}, Table~\ref{tab:ir}). The total copper loss in the power paths is under 30~mW, about 0.05~\% of the output power.
 
 % ---------------------------------------------------------------- thermal
 \chapter{Thermal Analysis}\label{ch:thermal}
@@ -333,13 +331,13 @@ The board is split into four copper layers and the FR-4 between them on a 0.5~mm
 
 \simfigure{copper.pdf}{Copper Distribution of the Four Layers and the Vias}{fig:cu}
 
-Figure~\ref{fig:cu} shows the copper the model uses. The inner ground plane covers almost the whole board, which spreads heat from the MOSFETs and the inductor pads. The board time constant is about 210~s, so five minutes reach about 90~\% of the final temperature rise.
+Figure~\ref{fig:cu} shows the copper the model uses. The inner ground plane covers almost the whole board, which spreads heat from the MOSFETs and the inductor pads. Q1 and Q2 are modelled as lumped nodes for the case plus the SK~104 heatsink (11~K/W to air, about 14~J/K), connected to the board through their leads; Q3 stands without a heatsink. The junction adds \(R_{\theta JC}=1.0\)~K/W plus 0.5~K/W for the tab-to-heatsink interface.
 
 \section{Five Minutes of Continuous Operation}
 
 \simfigure{th_time_s24.pdf}{Temperature vs Time, 24 V, 60 W, 25 C Ambient}{fig:tt24}
 
-At 24~V/60~W the hottest parts are L1 and Q1, both near \val{th.s24.Q1.t300}~\(^\circ\)C after 300~s (Figure~\ref{fig:tt24}). The total loss is \val{th.s24.ptot}~W.
+At 24~V/60~W the hottest part is the inductor body at \val{th.s24.L1.t300}~\(^\circ\)C after 300~s; the Q1 junction is only \val{th.s24.Q1.t300}~\(^\circ\)C because of the heatsink (Figure~\ref{fig:tt24}). The total loss is \val{th.s24.ptot}~W.
 
 \simfigure{th_time_h48.pdf}{Temperature vs Time, 48 V, 90 W, 25 C Ambient}{fig:tt48}
 
@@ -347,15 +345,15 @@ The worst case is 48~V at 90~W with \val{th.h48.ptot}~W loss (Figure~\ref{fig:tt
 
 \simfigure{th_map_s24.pdf}{Top-Layer Temperature, 24 V, 60 W}{fig:map24}
 
-The heat stays around the power stage in the upper half of the board (Figure~\ref{fig:map24}). The current-limit ICs in the lower half warm up by only about 8--11~\(^\circ\)C even at 90~W.
+The heat stays around L1 and the shunt (Figure~\ref{fig:map24}); most of the MOSFET heat leaves through the heatsinks, so the board under Q1/Q2 stays cool. The current-limit ICs along the bottom edge warm up by only a few degrees.
 
 \simfigure{th_map_h48.pdf}{Top-Layer Temperature, 48 V, 90 W}{fig:map48}
 
-At 90~W the hot spot is between Q1 and L1 (Figure~\ref{fig:map48}). The snubber resistor next to Q2 is also warm at 48~V because its loss scales with \(V_{IN}^2\).
+At 90~W the hot spot is at L1 and RS1 (Figure~\ref{fig:map48}). The snubber resistor next to Q2 is also warm at 48~V because its loss scales with \(V_{IN}^2\).
 
 \simfigure{th_layers_h48.pdf}{Temperature of Each Layer at 300 s, 48 V, 90 W}{fig:lay48}
 
-Under the hot spot the bottom layer is about 11~\(^\circ\)C cooler than the top (Figure~\ref{fig:lay48}). The heat spreads mostly in the top copper and the In1 ground plane; the FR-4 between the layers limits the vertical flow, which is why the vias near Q1 and the inductor pads matter.
+The heat spreads mostly in the top copper and the In1 ground plane (Figure~\ref{fig:lay48}); the FR-4 between the layers limits the vertical flow, so the bottom layer is cooler than the top under the inductor.
 
 \simfigure{th_bar.pdf}{Component Temperatures After 5 Minutes, All Operating Points}{fig:thbar}
 
@@ -377,18 +375,18 @@ Part & Limit & 24 V/60 W, 300 s, 25 \(^\circ\)C & 48 V/90 W, 300 s, 25 \(^\circ\
 \bottomrule
 \end{tabular}\end{adjustbox}\end{table}
 
-Even at 48~V/90~W in steady state at 40~\(^\circ\)C ambient, Q1 reaches \val{th.h48.Q1.ss40}~\(^\circ\)C and L1 \val{th.h48.L1.ss40}~\(^\circ\)C (Figure~\ref{fig:thbar}, Table~\ref{tab:th}). Every part keeps at least 44~\(^\circ\)C margin to its limit even with SMD MOSFETs and no heatsink. In revision G the MOSFETs move to TO-220 packages on 38~mm heatsinks (about 13~K/W each), so their temperatures will be lower than these results; Q2's 50~\% higher resistance adds at most 0.1~W, which the heatsink more than covers. No fan is needed. The electrolytic input capacitors stay close to the board temperature, which matters for their lifetime more than for their rating.
+Even at 48~V/90~W in steady state at 40~\(^\circ\)C ambient, Q1 reaches \val{th.h48.Q1.ss40}~\(^\circ\)C and L1 \val{th.h48.L1.ss40}~\(^\circ\)C (Figure~\ref{fig:thbar}, Table~\ref{tab:th}). Every part keeps more than 55~\(^\circ\)C margin to its limit; the heatsinks keep the MOSFET junctions within about 10~\(^\circ\)C of ambient, so no fan is needed. The inductor is now the hottest part: its body reaches \val{th.h48.L1.ss40}~\(^\circ\)C, well below its 125~\(^\circ\)C rating. The electrolytic input capacitors stay close to the board temperature, which matters for their lifetime more than for their rating.
 
 % ---------------------------------------------------------------- conclusion
 \chapter{Conclusion}
 
 \textbf{Design.} A synchronous buck with peak current-mode control, an average current limit and an ideal-diode input meets all specifications and the 90~W, current-limit and reverse-polarity bonus targets from one 20--48~V input without any external supply.
 
-\textbf{Circuit.} The output stays within 3~mV of 12~V with at most \val{s48.rip}~mV ripple. Efficiency is \val{s24.eff}~\% at 24~V/60~W and \val{eff.avg}~\% on average over the four input points, including the estimated core loss. A 50~\% load step settles in \val{ls.settle}~ms with \val{ls.under}~mV deviation, and overload is limited at \val{fault.iout}~A. Crossover is 3--4~kHz with 57--70\(^\circ\) phase margin from 24 to 48~V; the 20~V margin and the switch-node peak (\val{h48.swpk}~V at 48~V/90~W) are the two values to measure first on the board.
+\textbf{Circuit.} The output stays within 3~mV of 12~V with at most \val{s48.rip}~mV ripple. Efficiency is \val{s24.eff}~\% at 24~V/60~W and \val{eff.avg}~\% on average over the four input points, including the estimated core loss. A 50~\% load step settles in \val{ls.settle}~ms with \val{ls.under}~mV deviation, and overload is limited at \val{fault.iout}~A. Crossover is 3.2--3.6~kHz with at least 51\(^\circ\) phase margin from 20 to 48~V; the phase margin and the switch-node peak (\val{h48.swpk}~V at 48~V/90~W) are the two values to measure first on the board.
 
-\textbf{PCB.} The board passes the course PCB checker with no errors at both 5~A and 7.5~A; the open items are the 4-layer stack-up, which needs approval, and silkscreen DRC warnings. Revision G adds the presentation feedback: identical TO-220 MOSFETs on heatsinks, fuse, on/off switch, status LEDs and an optional current-limit loop. The power copper has 0.5--1.1~m\(\Omega\) resistance and less than 70~mW loss.
+\textbf{PCB.} The board passes the course PCB checker with no errors at both 5~A and 7.5~A; the open items are the 4-layer stack-up, which needs approval, and silkscreen DRC warnings. Revision G adds the presentation feedback: identical TO-220 MOSFETs on heatsinks, fuse, on/off switch, status LEDs and an optional current-limit loop. The power copper has 0.1--0.4~m\(\Omega\) resistance and less than 30~mW loss.
 
-\textbf{Thermal.} After five minutes at 25~\(^\circ\)C ambient the hottest junction is \val{th.s24.Q1.t300}~\(^\circ\)C at 24~V/60~W and \val{th.h48.Q1.t300}~\(^\circ\)C at 48~V/90~W. In steady state at 40~\(^\circ\)C it is \val{th.h48.Q1.ss40}~\(^\circ\)C. These are revision F4 results without heatsinks; the revision G heatsinks only add margin, and no fan is needed.
+\textbf{Thermal.} After five minutes at 25~\(^\circ\)C ambient the hottest junction is \val{th.s24.Q1.t300}~\(^\circ\)C at 24~V/60~W and \val{th.h48.Q1.t300}~\(^\circ\)C at 48~V/90~W. In steady state at 40~\(^\circ\)C it is \val{th.h48.Q1.ss40}~\(^\circ\)C. The hottest part is the inductor body, \val{th.h48.L1.ss40}~\(^\circ\)C in steady state at 48~V/90~W and 40~\(^\circ\)C ambient. The heatsinks need no fan.
 
 % ---------------------------------------------------------------- references
 \begin{thebibliography}{9}
@@ -400,7 +398,7 @@ Even at 48~V/90~W in steady state at 40~\(^\circ\)C ambient, Q1 reaches \val{th.
 \bibitem{bsc040} Infineon, \emph{BSC040N08NS5: OptiMOS 5 Power MOSFET, 80 V}, datasheet.
 \bibitem{bsc026} Infineon, \emph{BSC026N08NS5: OptiMOS 5 Power MOSFET, 80 V}, datasheet.
 \bibitem{ipp040} Infineon, \emph{IPP040N08NF2S: OptiMOS Power MOSFET, 80 V, TO-220}, datasheet.
-\bibitem{xal1510} Coilcraft, \emph{XAL1510 Series Shielded Power Inductors}, datasheet.
+\bibitem{xhmi} W\"urth Elektronik, \emph{WE-XHMI SMT Power Inductor 74439370330}, datasheet rev.~004.002, 2024.
 \bibitem{ipc2221} IPC, \emph{IPC-2221B: Generic Standard on Printed Board Design}, 2012.
 \end{thebibliography}
 

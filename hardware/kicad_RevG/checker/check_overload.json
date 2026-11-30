@@ -16,7 +16,7 @@
   "Checker": "pcbcheck 1.0.0",
   "Project": "EE463 DC-DC converter: 20-48 V in, 12 V / 7.5 A out (overload bonus)",
   "Fab limits": "PCBWay standard price (track/space 0.15 mm, drill 0.3 mm, 2 layers, 1.6 mm, 1 oz)",
-  "Config file": "hardware\\kicad_RevG\\pcb_checker.json"
+  "Config file": "hardware/kicad_RevG\\pcb_checker.json"
  },
  "verdict": "Almost: fix or explain 3 warning(s) before you send the files.",
  "counts": {
